@@ -1,0 +1,31 @@
+{
+  "name": "agy-studio",
+  "version": "1.0.0",
+  "description": "Visual theme, liquid glassmorphism, custom wallpaper & font studio for Antigravity 2.0 with live hot-reload",
+  "main": "server.js",
+  "bin": {
+    "agy-studio": "./bin/cli.js"
+  },
+  "scripts": {
+    "start": "node server.js --open",
+    "serve": "node server.js",
+    "patch": "node bin/cli.js patch",
+    "restore": "node bin/cli.js restore",
+    "status": "node bin/cli.js status",
+    "test": "node test/verify.js"
+  },
+  "keywords": [
+    "antigravity",
+    "theme",
+    "glassmorphism",
+    "liquid-glass",
+    "electron",
+    "custom-css",
+    "wallpaper"
+  ],
+  "author": "an1zy",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
