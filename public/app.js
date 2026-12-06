@@ -131,24 +131,50 @@
     return `${bg} backdrop-filter:blur(${effBlur}px) saturate(${effSat}%); -webkit-backdrop-filter:blur(${effBlur}px) saturate(${effSat}%); border-color:${rgba(borderHex, borderAlpha)}; box-shadow:${shadow};`;
   }
 
+  function updateSliderFill(el) {
+    const min = Number(el.min || 0);
+    const max = Number(el.max || 100);
+    const val = Number(el.value || 0);
+    const pct = max > min ? ((val - min) / (max - min)) * 100 : 0;
+    el.style.setProperty('--pct', `${pct.toFixed(1)}%`);
+  }
+
+  function moveSlidingIndicator(containerSelector, indicatorSelector, activeBtn) {
+    const container = document.querySelector(containerSelector);
+    if (!container) return;
+    const ind = container.querySelector(indicatorSelector);
+    const target = activeBtn || container.querySelector('button.active');
+    if (!ind || !target) return;
+    const x = target.offsetLeft;
+    const w = target.offsetWidth;
+    if (w > 0) {
+      ind.style.width = `${w}px`;
+      ind.style.transform = `translate3d(${x}px, 0, 0)`;
+    }
+  }
+
+  function syncAllIndicators() {
+    moveSlidingIndicator('#inspectorTabs', '.tab-indicator');
+    moveSlidingIndicator('#previewViewControl', '.seg-indicator');
+    moveSlidingIndicator('#bgModeControl', '.seg-indicator');
+  }
+
   // --- UI Rendering ---
   function renderStatus() {
     const st = state.status;
-    const pill = document.getElementById('patchStatusPill');
+    const textEl = document.getElementById('patchStatusText');
     const dot = document.getElementById('brandDot');
     const pathLabel = document.getElementById('installPathLabel');
     const btnPatchLabel = document.getElementById('btnPatchLabel');
     const btnRestart = document.getElementById('btnRestart');
     const btnRestore = document.getElementById('btnRestore');
 
-    pill.className = 'pill';
-    dot.className = 'brand-dot';
+    dot.className = 'status-dot';
 
     if (!st || !st.found) {
-      pill.classList.add('rose');
-      dot.classList.add('rose');
-      pill.textContent = 'not found';
-      pathLabel.textContent = st?.error || 'antigravity not detected';
+      dot.classList.add('error');
+      textEl.textContent = 'Не найден';
+      pathLabel.textContent = st?.error || 'Antigravity не обнаружен';
       btnRestart.classList.add('hidden');
       btnRestore.disabled = true;
       return;
@@ -158,20 +184,18 @@
     btnRestore.disabled = !st.patched && !st.hasBackup && !st.hasStaged;
 
     if (st.hasStaged) {
-      pill.classList.add('amber');
-      dot.classList.add('amber');
-      pill.textContent = 'staged · restart';
-      btnPatchLabel.textContent = 'Пересобрать патч';
+      dot.classList.add('warn');
+      textEl.textContent = 'Нужен перезапуск';
+      btnPatchLabel.textContent = 'Применить патч';
       btnRestart.classList.remove('hidden');
     } else if (st.patched) {
-      pill.classList.add('emerald');
-      dot.classList.add('emerald');
-      pill.textContent = st.running ? 'patched · live' : 'patched · ready';
+      dot.classList.add('active');
+      textEl.textContent = st.running ? 'Подключено' : 'Готово';
       btnPatchLabel.textContent = 'Обновить патч';
       btnRestart.classList.add('hidden');
     } else {
-      pill.textContent = 'unpatched';
-      btnPatchLabel.textContent = 'Установить патч';
+      textEl.textContent = 'Оригинал';
+      btnPatchLabel.textContent = 'Применить патч';
       btnRestart.classList.add('hidden');
     }
   }
@@ -179,7 +203,7 @@
   function renderPresets() {
     const grid = document.getElementById('presetGrid');
     const countMeta = document.getElementById('presetCountMeta');
-    if (countMeta) countMeta.textContent = `${state.presets.length} тем`;
+    if (countMeta) countMeta.textContent = `${state.presets.length}`;
     grid.innerHTML = '';
     for (const preset of state.presets) {
       const btn = document.createElement('button');
@@ -194,7 +218,6 @@
           <div class="preset-preview-dot" style="background:${preset.colors.accent}"></div>
         </div>
         <span class="preset-name">${preset.name}</span>
-        <span class="preset-tag">${preset.glass?.style || 'frosted'}</span>
       `;
       btn.addEventListener('click', () => {
         const keepWp = state.theme?.background?.imageFile || '';
@@ -225,7 +248,7 @@
     const activeFile = state.theme?.background?.imageFile || '';
 
     if (!state.wallpapers.length) {
-      gallery.innerHTML = '<div style="grid-column:1/-1;font-size:11px;color:var(--muted);padding:4px 0;">Пока нет загруженных обоев.</div>';
+      gallery.innerHTML = '<div style="grid-column:1/-1;font-size:11px;color:var(--ink-tertiary);padding:4px 0;">Пока нет загруженных обоев.</div>';
       return;
     }
 
@@ -335,7 +358,7 @@
 
     listEl.innerHTML = '';
     if (!customFonts.length) {
-      listEl.innerHTML = '<div style="font-size:11px;color:var(--muted);padding:2px 0;">Свои шрифты ещё не загружены.</div>';
+      listEl.innerHTML = '<div style="font-size:11px;color:var(--ink-tertiary);padding:2px 0;">Свои шрифты ещё не загружены.</div>';
       return;
     }
 
@@ -345,7 +368,7 @@
       row.className = 'font-item';
       row.innerHTML = `
         <div class="font-item-info">
-          <span class="font-item-name" style="font-family:'StudioCustomFont_${idx}', var(--display)">${f.label}</span>
+          <span class="font-item-name" style="font-family:'StudioCustomFont_${idx}', var(--font-ui)">${f.label}</span>
           <span class="font-item-meta">${(f.size / 1024).toFixed(0)} KB · ${f.name.split('.').pop().toUpperCase()}</span>
         </div>
         <div class="font-item-actions">
@@ -412,11 +435,11 @@
     const list = document.getElementById('detectedVarsList');
     const dv = state.detectedVars || { count: 0, vars: [] };
     if (!dv.vars || !dv.vars.length) {
-      meta.textContent = 'Запусти пропатченный Antigravity — его живые CSS-токены появятся здесь.';
+      meta.textContent = '0';
       list.innerHTML = '';
       return;
     }
-    meta.textContent = `Найдено ${dv.count} токенов (${new Date(dv.updatedAt).toLocaleTimeString()}).`;
+    meta.textContent = `${dv.count}`;
     list.innerHTML = dv.vars.slice(0, 60).map((v) => `
       <div class="var-item">
         <span>${v.name}</span>
@@ -454,6 +477,7 @@
         const unit = el.getAttribute('data-unit') || '';
         const lbl = document.querySelector(`[data-val="${p}"]`);
         if (lbl) lbl.textContent = `${val}${unit}`;
+        updateSliderFill(el);
       }
     });
 
@@ -462,8 +486,8 @@
       el.value = getByPath(t, p) || '';
     });
 
-    document.querySelectorAll('#glassStyleGrid .style-card').forEach((card) => {
-      card.classList.toggle('active', card.getAttribute('data-glass-style') === (t.glass?.style || 'tg-vault'));
+    document.querySelectorAll('#glassStyleGrid .mat-pill').forEach((card) => {
+      card.classList.toggle('active', card.getAttribute('data-glass-style') === (t.glass?.style || 'liquid'));
     });
 
     document.getElementById('customCssInput').value = t.customCss || '';
@@ -474,15 +498,19 @@
     });
     document.getElementById('bgMeshSection').classList.toggle('hidden', mode !== 'mesh');
     document.getElementById('bgImageSection').classList.toggle('hidden', mode !== 'image');
+    requestAnimationFrame(syncAllIndicators);
   }
 
   function setPreviewView(viewName) {
     document.querySelectorAll('#previewViewControl button').forEach((b) => {
-      b.classList.toggle('active', b.getAttribute('data-preview-view') === viewName);
+      const on = b.getAttribute('data-preview-view') === viewName;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
     document.getElementById('mockHomeView').classList.toggle('hidden', viewName === 'chat');
     document.getElementById('mockChatView').classList.toggle('hidden', viewName !== 'chat');
-    document.getElementById('mockModelPopover').classList.toggle('hidden', viewName !== 'models');
+    document.getElementById('mockModelPopover').setAttribute('data-open', viewName === 'models' ? 'true' : 'false');
+    moveSlidingIndicator('#previewViewControl', '.seg-indicator');
   }
 
   // --- Live 1:1 Antigravity Preview Renderer ---
@@ -507,7 +535,7 @@
     if (t.enabled === false) {
       mock.style.opacity = '1';
       mock.style.color = '#e5e7eb';
-      mock.style.fontFamily = 'var(--display)';
+      mock.style.fontFamily = 'var(--font-ui)';
       bgLayer.style.cssText = 'background:#09090b;';
       overlayLayer.style.cssText = 'background:transparent;box-shadow:none;';
       topbar.style.cssText = 'background:#111113;border-bottom-color:rgba(255,255,255,0.06);';
@@ -541,7 +569,7 @@
     const radius = l.radius;
     const radiusSm = Math.max(4, Math.round(radius * 0.6));
 
-    mock.style.fontFamily = resolvePreviewFont(l.fontFamily, 'var(--display)');
+    mock.style.fontFamily = resolvePreviewFont(l.fontFamily, 'var(--font-ui)');
     mock.style.color = c.textPrimary;
     mock.style.opacity = String(Math.max(0.7, (w.opacity || 100) / 100));
 
@@ -638,7 +666,7 @@
 
     userMsg.style.cssText = `${buildPreviewGlassStyle(glassOn, style, c.accent, 20, s.composerBlur ?? 20, sat, c.accent, 0.38, c.accent, false, 'sidebar', 0)} border-radius:${radius}px;`;
     aiMsg.style.cssText = `${buildPreviewGlassStyle(glassOn, style, c.surface, s.sidebarOpacity ?? 34, s.sidebarBlur ?? 22, sat, c.border, borderAlpha, c.accent, g.specularHighlight, 'sidebar', 0)} border-radius:${radius}px;`;
-    codeBox.style.cssText = `${buildPreviewGlassStyle(glassOn, style, c.bgPrimary, s.codeOpacity ?? 44, s.codeBlur ?? 18, sat, c.border, borderAlpha, c.accent, false, 'sidebar', 0)} border-radius:${radiusSm}px; color:${c.accentSecondary}; font-family:${resolvePreviewFont(l.monoFont, 'var(--mono)')};`;
+    codeBox.style.cssText = `${buildPreviewGlassStyle(glassOn, style, c.bgPrimary, s.codeOpacity ?? 44, s.codeBlur ?? 18, sat, c.border, borderAlpha, c.accent, false, 'sidebar', 0)} border-radius:${radiusSm}px; color:${c.accentSecondary}; font-family:${resolvePreviewFont(l.monoFont, 'var(--font-mono)')};`;
     chip.style.cssText = `background:${accentGrad}; color:${isLightAccent ? '#070708' : '#fff'}; border-radius:${radiusSm}px;`;
     chipGhost.style.cssText = `background:${rgba(c.surfaceElevated, 0.45)}; border-color:${rgba(c.border, borderAlpha)}; border-radius:${radiusSm}px; color:${c.textMuted};`;
 
@@ -648,7 +676,7 @@
   // --- Auto-save (Live Sync) ---
   function scheduleSave() {
     const badge = document.getElementById('syncBadge');
-    badge.textContent = 'syncing...';
+    badge.textContent = 'Сохранение…';
     if (saveTimer) clearTimeout(saveTimer);
     saveTimer = setTimeout(async () => {
       try {
@@ -658,9 +686,12 @@
         });
         state.generatedCss = resp.generatedCss || '';
         renderCssInspector();
-        badge.textContent = 'live synced';
+        badge.textContent = 'Сохранено';
+        setTimeout(() => {
+          if (badge.textContent === 'Сохранено') badge.textContent = '';
+        }, 1600);
       } catch (err) {
-        badge.textContent = 'error';
+        badge.textContent = 'Ошибка';
         toast(`Ошибка сохранения: ${err.message}`, 'err');
       }
     }, 95);
@@ -762,18 +793,8 @@
     reader.readAsDataURL(file);
   }
 
-  function bindGlassSpotlights() {
-    document.querySelectorAll('.glass').forEach((card) => {
-      card.addEventListener('pointermove', (e) => {
-        const r = card.getBoundingClientRect();
-        card.style.setProperty('--mx', `${(e.clientX - r.left).toFixed(1)}px`);
-        card.style.setProperty('--my', `${(e.clientY - r.top).toFixed(1)}px`);
-      });
-    });
-  }
-
   function bindEvents() {
-    bindGlassSpotlights();
+    window.addEventListener('resize', () => requestAnimationFrame(syncAllIndicators));
 
     document.querySelectorAll('.tab-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -786,6 +807,8 @@
         document.querySelectorAll('.tab-panel').forEach((p) => {
           p.classList.toggle('active', p.getAttribute('data-panel') === target);
         });
+        moveSlidingIndicator('#inspectorTabs', '.tab-indicator', btn);
+        requestAnimationFrame(syncAllIndicators);
       });
     });
 
@@ -801,12 +824,12 @@
 
     document.getElementById('mockModelTrigger').addEventListener('click', () => {
       const pop = document.getElementById('mockModelPopover');
-      const isOpen = !pop.classList.contains('hidden');
+      const isOpen = pop.getAttribute('data-open') === 'true';
       setPreviewView(isOpen ? 'home' : 'models');
     });
 
-    // 6 Glass Style cards
-    document.querySelectorAll('#glassStyleGrid .style-card').forEach((card) => {
+    // 6 Glass Style material pills
+    document.querySelectorAll('#glassStyleGrid .mat-pill').forEach((card) => {
       card.addEventListener('click', () => {
         const st = card.getAttribute('data-glass-style');
         state.theme.glass.enabled = true;
@@ -814,7 +837,6 @@
         syncControlsFromTheme();
         renderLivePreview();
         scheduleSave();
-        toast(`Стиль стекла: ${card.querySelector('strong').textContent}`, 'ok');
       });
     });
 
@@ -840,6 +862,7 @@
           const unit = el.getAttribute('data-unit') || '';
           const lbl = document.querySelector(`[data-val="${p}"]`);
           if (lbl) lbl.textContent = `${val}${unit}`;
+          updateSliderFill(el);
         }
         if (el.type === 'color') {
           const hexInput = document.querySelector(`[data-hex="${p}"]`);
