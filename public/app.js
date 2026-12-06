@@ -1,6 +1,328 @@
 'use strict';
 
 (() => {
+  const I18N = {
+    en: {
+      'status.checking': 'Checking',
+      'status.notFound': 'Not found',
+      'status.notDetected': 'Antigravity not detected',
+      'status.restartNeeded': 'Restart needed',
+      'status.connected': 'Connected',
+      'status.ready': 'Ready',
+      'status.unpatched': 'Original',
+      'toolbar.active': 'Active',
+      'toolbar.activeTitle': 'Enable or temporarily disable theme',
+      'toolbar.restore': 'Restore',
+      'toolbar.restoreTitle': 'Restore original Antigravity',
+      'toolbar.restart': 'Restart',
+      'toolbar.applyPatch': 'Apply patch',
+      'toolbar.updatePatch': 'Update patch',
+      'sync.saving': 'Saving…',
+      'sync.saved': 'Saved',
+      'sync.error': 'Error',
+      'preview.home': 'Home',
+      'preview.models': 'Models',
+      'preview.chat': 'Chat',
+      'tab.presets': 'Themes',
+      'tab.glass': 'Glass',
+      'tab.colors': 'Colors',
+      'tab.background': 'Backdrop',
+      'tab.layout': 'Type',
+      'tab.css': 'CSS',
+      'presets.title': 'Presets',
+      'presets.monoTitle': 'Quick monochrome palette',
+      'presets.baseColor': 'Base color',
+      'presets.monoBtn': 'Generate palette',
+      'presets.fileTitle': 'Theme file',
+      'presets.export': 'Export',
+      'presets.import': 'Import',
+      'presets.openDir': 'Open config folder',
+      'presets.path': 'Path',
+      'glass.enable': 'Glass effect',
+      'glass.popovers': 'Model picker & popovers',
+      'glass.showPreview': 'Preview',
+      'glass.opacity': 'Opacity',
+      'glass.blur': 'Blur',
+      'glass.border': 'Border',
+      'glass.sidebar': 'Sidebar',
+      'glass.composer': 'Composer',
+      'glass.glow': 'Glow',
+      'glass.headerCode': 'Header & code',
+      'glass.headerOpacity': 'Header opacity',
+      'glass.headerBlur': 'Header blur',
+      'glass.codeOpacity': 'Code block opacity',
+      'glass.optics': 'Optics & window',
+      'glass.saturation': 'Saturation',
+      'glass.edgeBrightness': 'Edge brightness',
+      'glass.grain': 'Film grain',
+      'glass.dotGrid': 'Dot grid',
+      'glass.specular': 'Specular edge',
+      'glass.composerGlow': 'Composer focus glow',
+      'glass.winMaterial': 'Windows 11 material',
+      'glass.matOff': 'Off',
+      'glass.winOpacity': 'Window opacity',
+      'colors.surfaces': 'Surfaces',
+      'colors.bgPrimary': 'Primary background',
+      'colors.bgSecondary': 'Secondary background',
+      'colors.surface': 'Sidebar',
+      'colors.surfaceElevated': 'Menus & composer',
+      'colors.accentsText': 'Accents & text',
+      'colors.accent': 'Primary accent',
+      'colors.accentSecondary': 'Secondary accent',
+      'colors.textPrimary': 'Primary text',
+      'colors.textMuted': 'Muted text',
+      'colors.border': 'Glass border',
+      'colors.edgeTint': 'Edge tint',
+      'bg.type': 'Background type',
+      'bg.solid': 'Solid',
+      'bg.mesh': 'Gradient',
+      'bg.image': 'Wallpaper',
+      'bg.glow1': 'Glow 1',
+      'bg.glow2': 'Glow 2',
+      'bg.glow3': 'Glow 3',
+      'bg.animateMesh': 'Ambient drift',
+      'bg.uploadWp': 'Upload PNG, JPG, WebP or GIF',
+      'bg.noWp': 'No uploaded wallpapers yet.',
+      'bg.wpOpacity': 'Wallpaper brightness',
+      'bg.wpBlur': 'Wallpaper blur',
+      'bg.fit': 'Fit',
+      'bg.tile': 'Tile',
+      'bg.dimming': 'Dimming',
+      'bg.darken': 'Backdrop veil',
+      'bg.vignette': 'Vignette',
+      'layout.fonts': 'Fonts',
+      'layout.uiFont': 'Interface',
+      'layout.codeFont': 'Code',
+      'layout.default': 'Default',
+      'layout.customFontsGroup': 'Uploaded fonts',
+      'layout.systemFontsGroup': 'Installed system fonts',
+      'layout.uploadFont': 'Add .ttf, .otf, .woff2',
+      'layout.noFonts': 'No custom fonts uploaded yet.',
+      'layout.fontUiBtn': 'UI',
+      'layout.fontCodeBtn': 'Code',
+      'layout.delete': 'Delete',
+      'layout.geometry': 'Geometry',
+      'layout.radius': 'Corner radius',
+      'layout.sidebarWidth': 'Sidebar width',
+      'layout.compact': 'Compact sidebar',
+      'layout.hideWatermark': 'Hide center watermark',
+      'layout.scrollbar': 'Slim scrollbar',
+      'css.custom': 'Custom CSS',
+      'css.placeholder': '/* Applied live on top of theme */',
+      'css.compiled': 'Compiled CSS',
+      'css.copy': 'Copy',
+      'css.tokens': 'Antigravity tokens',
+      'mock.userMsg': 'Set up full glass on the model picker and apply my wallpaper',
+      'mock.aiMsg': 'Done — every surface can be tuned independently and hot-reloads live.',
+      'mock.apply': 'Apply',
+      'mock.copy': 'Copy',
+      'toast.presetApplied': 'Applied “{name}”',
+      'toast.wpDeleted': 'Wallpaper removed',
+      'toast.wpUploaded': 'Wallpaper applied',
+      'toast.wpBadType': 'Select an image file (PNG, JPG, WebP, GIF)',
+      'toast.wpTooBig': 'Image exceeds 25 MB',
+      'toast.fontUiApplied': 'Font “{name}” set for UI',
+      'toast.fontCodeApplied': 'Font “{name}” set for code',
+      'toast.fontDeleted': 'Font removed',
+      'toast.fontUploaded': 'Custom font applied',
+      'toast.fontBadType': 'Supported formats: .ttf, .otf, .woff, .woff2',
+      'toast.fontTooBig': 'Font file exceeds 15 MB',
+      'toast.monoDone': 'Palette generated from selected color',
+      'toast.themeOn': 'Theme enabled',
+      'toast.themeOff': 'Theme paused',
+      'toast.cssCopied': 'CSS copied to clipboard',
+      'toast.copyErr': 'Could not copy to clipboard',
+      'toast.exported': 'Theme exported',
+      'toast.imported': 'Theme imported',
+      'toast.badJson': 'Invalid theme JSON file',
+      'toast.saveErr': 'Save failed: {msg}',
+      'toast.uploadErr': 'Upload failed: {msg}',
+      'toast.loadErr': 'Failed to load state: {msg}',
+      'toast.patchRestart': 'Patch ready — restarting Antigravity…',
+      'toast.patchLive': 'Patch applied. Live sync is active.',
+      'toast.patchErr': 'Patch error: {msg}',
+      'toast.restoreRestart': 'Original backup ready — restarting Antigravity…',
+      'toast.restoreErr': 'Restore error: {msg}',
+      'toast.restartErr': 'Restart error: {msg}',
+    },
+    ru: {
+      'status.checking': 'Проверка',
+      'status.notFound': 'Не найден',
+      'status.notDetected': 'Antigravity не обнаружен',
+      'status.restartNeeded': 'Нужен перезапуск',
+      'status.connected': 'Подключено',
+      'status.ready': 'Готово',
+      'status.unpatched': 'Оригинал',
+      'toolbar.active': 'Активна',
+      'toolbar.activeTitle': 'Включить или временно выключить тему',
+      'toolbar.restore': 'Сбросить',
+      'toolbar.restoreTitle': 'Восстановить оригинальный Antigravity',
+      'toolbar.restart': 'Перезапустить',
+      'toolbar.applyPatch': 'Применить патч',
+      'toolbar.updatePatch': 'Обновить патч',
+      'sync.saving': 'Сохранение…',
+      'sync.saved': 'Сохранено',
+      'sync.error': 'Ошибка',
+      'preview.home': 'Главный',
+      'preview.models': 'Модели',
+      'preview.chat': 'Чат',
+      'tab.presets': 'Темы',
+      'tab.glass': 'Стекло',
+      'tab.colors': 'Цвета',
+      'tab.background': 'Фон',
+      'tab.layout': 'Шрифт',
+      'tab.css': 'CSS',
+      'presets.title': 'Готовые темы',
+      'presets.monoTitle': 'Быстрая палитра из одного цвета',
+      'presets.baseColor': 'Базовый цвет',
+      'presets.monoBtn': 'Подобрать всю палитру',
+      'presets.fileTitle': 'Файл темы',
+      'presets.export': 'Экспорт',
+      'presets.import': 'Импорт',
+      'presets.openDir': 'Открыть папку конфигов',
+      'presets.path': 'Путь',
+      'glass.enable': 'Эффект стекла',
+      'glass.popovers': 'Меню моделей и попапы',
+      'glass.showPreview': 'Показать',
+      'glass.opacity': 'Плотность',
+      'glass.blur': 'Размытие',
+      'glass.border': 'Контур',
+      'glass.sidebar': 'Боковая панель',
+      'glass.composer': 'Поле ввода',
+      'glass.glow': 'Свечение',
+      'glass.headerCode': 'Шапка и код',
+      'glass.headerOpacity': 'Плотность шапки',
+      'glass.headerBlur': 'Размытие шапки',
+      'glass.codeOpacity': 'Плотность блоков кода',
+      'glass.optics': 'Оптика и окно',
+      'glass.saturation': 'Насыщенность',
+      'glass.edgeBrightness': 'Яркость граней',
+      'glass.grain': 'Зернистость стекла',
+      'glass.dotGrid': 'Точечная сетка',
+      'glass.specular': 'Световой блик кромки',
+      'glass.composerGlow': 'Подсветка при вводе',
+      'glass.winMaterial': 'Материал Windows 11',
+      'glass.matOff': 'Выключен',
+      'glass.winOpacity': 'Прозрачность окна',
+      'colors.surfaces': 'Поверхности',
+      'colors.bgPrimary': 'Основной фон',
+      'colors.bgSecondary': 'Вторичный фон',
+      'colors.surface': 'Сайдбар',
+      'colors.surfaceElevated': 'Меню и ввод',
+      'colors.accentsText': 'Акценты и текст',
+      'colors.accent': 'Главный акцент',
+      'colors.accentSecondary': 'Доп. акцент',
+      'colors.textPrimary': 'Основной текст',
+      'colors.textMuted': 'Вторичный текст',
+      'colors.border': 'Грани стекла',
+      'colors.edgeTint': 'Тонировка по краям',
+      'bg.type': 'Тип фона',
+      'bg.solid': 'Цвет',
+      'bg.mesh': 'Градиент',
+      'bg.image': 'Обои',
+      'bg.glow1': 'Пятно 1',
+      'bg.glow2': 'Пятно 2',
+      'bg.glow3': 'Пятно 3',
+      'bg.animateMesh': 'Плавный перелив',
+      'bg.uploadWp': 'Загрузить PNG, JPG, WebP или GIF',
+      'bg.noWp': 'Пока нет загруженных обоев.',
+      'bg.wpOpacity': 'Яркость обоев',
+      'bg.wpBlur': 'Размытие обоев',
+      'bg.fit': 'Заполнение',
+      'bg.tile': 'Плитка',
+      'bg.dimming': 'Затемнение',
+      'bg.darken': 'Вуаль поверх фона',
+      'bg.vignette': 'Виньетка',
+      'layout.fonts': 'Шрифты',
+      'layout.uiFont': 'Интерфейс',
+      'layout.codeFont': 'Код',
+      'layout.default': 'По умолчанию',
+      'layout.customFontsGroup': 'Загруженные шрифты',
+      'layout.systemFontsGroup': 'Установленные шрифты Windows',
+      'layout.uploadFont': 'Добавить .ttf, .otf, .woff2',
+      'layout.noFonts': 'Свои шрифты ещё не загружены.',
+      'layout.fontUiBtn': 'UI',
+      'layout.fontCodeBtn': 'Код',
+      'layout.delete': 'Удалить',
+      'layout.geometry': 'Геометрия',
+      'layout.radius': 'Скругление углов',
+      'layout.sidebarWidth': 'Ширина сайдбара',
+      'layout.compact': 'Компактный список',
+      'layout.hideWatermark': 'Скрыть логотип в центре',
+      'layout.scrollbar': 'Тонкий скроллбар',
+      'css.custom': 'Свой CSS',
+      'css.placeholder': '/* Применяется поверх темы на лету */',
+      'css.compiled': 'Итоговый CSS',
+      'css.copy': 'Копировать',
+      'css.tokens': 'Токены Antigravity',
+      'mock.userMsg': 'Настрой стекло для выбора моделей и поставь свои обои',
+      'mock.aiMsg': 'Готово — все поверхности настраиваются отдельно и обновляются на лету.',
+      'mock.apply': 'Применить',
+      'mock.copy': 'Копировать',
+      'toast.presetApplied': 'Тема «{name}» применена',
+      'toast.wpDeleted': 'Обои удалены',
+      'toast.wpUploaded': 'Обои применены',
+      'toast.wpBadType': 'Выбери изображение (PNG, JPG, WebP, GIF)',
+      'toast.wpTooBig': 'Файл больше 25 МБ',
+      'toast.fontUiApplied': 'Шрифт «{name}» выбран для UI',
+      'toast.fontCodeApplied': 'Шрифт «{name}» выбран для кода',
+      'toast.fontDeleted': 'Шрифт удалён',
+      'toast.fontUploaded': 'Свой шрифт применён',
+      'toast.fontBadType': 'Поддерживаются .ttf, .otf, .woff и .woff2',
+      'toast.fontTooBig': 'Файл шрифта больше 15 МБ',
+      'toast.monoDone': 'Палитра собрана из выбранного цвета',
+      'toast.themeOn': 'Тема включена',
+      'toast.themeOff': 'Тема на паузе',
+      'toast.cssCopied': 'CSS скопирован в буфер',
+      'toast.copyErr': 'Не удалось скопировать',
+      'toast.exported': 'Тема экспортирована',
+      'toast.imported': 'Тема импортирована',
+      'toast.badJson': 'Некорректный JSON-файл темы',
+      'toast.saveErr': 'Ошибка сохранения: {msg}',
+      'toast.uploadErr': 'Ошибка загрузки: {msg}',
+      'toast.loadErr': 'Не удалось загрузить состояние: {msg}',
+      'toast.patchRestart': 'Патч готов — перезапускаю Antigravity…',
+      'toast.patchLive': 'Патч применён. Live Sync активен.',
+      'toast.patchErr': 'Ошибка патча: {msg}',
+      'toast.restoreRestart': 'Оригинал готов — перезапускаю Antigravity…',
+      'toast.restoreErr': 'Ошибка восстановления: {msg}',
+      'toast.restartErr': 'Ошибка перезапуска: {msg}',
+    },
+  };
+
+  function detectLang(serverLocale) {
+    const queryLang = new URLSearchParams(window.location.search).get('lang');
+    if (queryLang === 'ru' || queryLang === 'en') return queryLang;
+    const browserPrimary = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+    const candidate = (browserPrimary || serverLocale || 'en').toLowerCase();
+    return candidate.startsWith('ru') ? 'ru' : 'en';
+  }
+
+  let currentLang = detectLang();
+
+  function tr(key, vars = {}) {
+    const dict = I18N[currentLang] || I18N.en;
+    let str = dict[key] ?? I18N.en[key] ?? key;
+    for (const [k, v] of Object.entries(vars)) {
+      str = str.replace(`{${k}}`, String(v));
+    }
+    return str;
+  }
+
+  function applyI18nToDom() {
+    document.documentElement.lang = currentLang;
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      el.textContent = tr(el.getAttribute('data-i18n'));
+    });
+    document.querySelectorAll('[data-i18n-title]').forEach((el) => {
+      el.setAttribute('title', tr(el.getAttribute('data-i18n-title')));
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+      el.setAttribute('placeholder', tr(el.getAttribute('data-i18n-placeholder')));
+    });
+    requestAnimationFrame(syncAllIndicators);
+  }
+
   let state = {
     theme: null,
     presets: [],
@@ -173,8 +495,8 @@
 
     if (!st || !st.found) {
       dot.classList.add('error');
-      textEl.textContent = 'Не найден';
-      pathLabel.textContent = st?.error || 'Antigravity не обнаружен';
+      textEl.textContent = tr('status.notFound');
+      pathLabel.textContent = st?.error || tr('status.notDetected');
       btnRestart.classList.add('hidden');
       btnRestore.disabled = true;
       return;
@@ -185,17 +507,17 @@
 
     if (st.hasStaged) {
       dot.classList.add('warn');
-      textEl.textContent = 'Нужен перезапуск';
-      btnPatchLabel.textContent = 'Применить патч';
+      textEl.textContent = tr('status.restartNeeded');
+      btnPatchLabel.textContent = tr('toolbar.applyPatch');
       btnRestart.classList.remove('hidden');
     } else if (st.patched) {
       dot.classList.add('active');
-      textEl.textContent = st.running ? 'Подключено' : 'Готово';
-      btnPatchLabel.textContent = 'Обновить патч';
+      textEl.textContent = st.running ? tr('status.connected') : tr('status.ready');
+      btnPatchLabel.textContent = tr('toolbar.updatePatch');
       btnRestart.classList.add('hidden');
     } else {
-      textEl.textContent = 'Оригинал';
-      btnPatchLabel.textContent = 'Применить патч';
+      textEl.textContent = tr('status.unpatched');
+      btnPatchLabel.textContent = tr('toolbar.applyPatch');
       btnRestart.classList.add('hidden');
     }
   }
@@ -236,7 +558,7 @@
         renderPresets();
         renderLivePreview();
         scheduleSave();
-        toast(`Пресет «${preset.name}» применён`, 'ok');
+        toast(tr('toast.presetApplied', { name: preset.name }), 'ok');
       });
       grid.appendChild(btn);
     }
@@ -248,7 +570,7 @@
     const activeFile = state.theme?.background?.imageFile || '';
 
     if (!state.wallpapers.length) {
-      gallery.innerHTML = '<div style="grid-column:1/-1;font-size:11px;color:var(--ink-tertiary);padding:4px 0;">Пока нет загруженных обоев.</div>';
+      gallery.innerHTML = `<div style="grid-column:1/-1;font-size:11px;color:var(--ink-tertiary);padding:4px 0;">${tr('bg.noWp')}</div>`;
       return;
     }
 
@@ -258,7 +580,7 @@
       card.title = wp.name;
       card.innerHTML = `
         <img src="${wp.url}" alt="${wp.name}" loading="lazy" />
-        <button type="button" class="wp-del" title="Удалить">&#10005;</button>
+        <button type="button" class="wp-del" title="${tr('layout.delete')}">&#10005;</button>
       `;
       card.addEventListener('click', (e) => {
         if (e.target.closest('.wp-del')) return;
@@ -280,7 +602,7 @@
           renderWallpapers();
           renderLivePreview();
           scheduleSave();
-          toast('Обои удалены');
+          toast(tr('toast.wpDeleted'));
         } catch (err) {
           toast(err.message, 'err');
         }
@@ -312,12 +634,12 @@
       selectEl.innerHTML = '';
       const defOpt = document.createElement('option');
       defOpt.value = 'default';
-      defOpt.textContent = isMono ? 'По умолчанию' : 'По умолчанию (Antigravity)';
+      defOpt.textContent = tr('layout.default');
       selectEl.appendChild(defOpt);
 
       if (customFonts.length) {
         const grp = document.createElement('optgroup');
-        grp.label = 'Твои загруженные шрифты';
+        grp.label = tr('layout.customFontsGroup');
         for (const f of customFonts) {
           const opt = document.createElement('option');
           opt.value = `custom:${f.name}`;
@@ -329,7 +651,7 @@
 
       if (systemFonts.length) {
         const grp = document.createElement('optgroup');
-        grp.label = 'Установленные шрифты Windows';
+        grp.label = tr('layout.systemFontsGroup');
         for (const fam of systemFonts) {
           const opt = document.createElement('option');
           opt.value = `system:${fam}`;
@@ -358,7 +680,7 @@
 
     listEl.innerHTML = '';
     if (!customFonts.length) {
-      listEl.innerHTML = '<div style="font-size:11px;color:var(--ink-tertiary);padding:2px 0;">Свои шрифты ещё не загружены.</div>';
+      listEl.innerHTML = `<div style="font-size:11px;color:var(--ink-tertiary);padding:2px 0;">${tr('layout.noFonts')}</div>`;
       return;
     }
 
@@ -372,9 +694,9 @@
           <span class="font-item-meta">${(f.size / 1024).toFixed(0)} KB · ${f.name.split('.').pop().toUpperCase()}</span>
         </div>
         <div class="font-item-actions">
-          <button type="button" class="font-chip${curUi === val ? ' active' : ''}" data-use="ui">UI</button>
-          <button type="button" class="font-chip${curMono === val ? ' active' : ''}" data-use="mono">Код</button>
-          <button type="button" class="font-chip font-chip-del" data-use="del" title="Удалить">&#10005;</button>
+          <button type="button" class="font-chip${curUi === val ? ' active' : ''}" data-use="ui">${tr('layout.fontUiBtn')}</button>
+          <button type="button" class="font-chip${curMono === val ? ' active' : ''}" data-use="mono">${tr('layout.fontCodeBtn')}</button>
+          <button type="button" class="font-chip font-chip-del" data-use="del" title="${tr('layout.delete')}">&#10005;</button>
         </div>
       `;
       row.querySelector('[data-use="ui"]').addEventListener('click', () => {
@@ -382,14 +704,14 @@
         renderFonts();
         renderLivePreview();
         scheduleSave();
-        toast(`Шрифт «${f.label}» применён для UI`, 'ok');
+        toast(tr('toast.fontUiApplied', { name: f.label }), 'ok');
       });
       row.querySelector('[data-use="mono"]').addEventListener('click', () => {
         state.theme.layout.monoFont = val;
         renderFonts();
         renderLivePreview();
         scheduleSave();
-        toast(`Шрифт «${f.label}» применён для кода`, 'ok');
+        toast(tr('toast.fontCodeApplied', { name: f.label }), 'ok');
       });
       row.querySelector('[data-use="del"]').addEventListener('click', async () => {
         try {
@@ -400,7 +722,7 @@
           renderFonts();
           renderLivePreview();
           scheduleSave();
-          toast('Шрифт удалён');
+          toast(tr('toast.fontDeleted'));
         } catch (err) {
           toast(err.message, 'err');
         }
@@ -676,7 +998,7 @@
   // --- Auto-save (Live Sync) ---
   function scheduleSave() {
     const badge = document.getElementById('syncBadge');
-    badge.textContent = 'Сохранение…';
+    badge.textContent = tr('sync.saving');
     if (saveTimer) clearTimeout(saveTimer);
     saveTimer = setTimeout(async () => {
       try {
@@ -686,13 +1008,14 @@
         });
         state.generatedCss = resp.generatedCss || '';
         renderCssInspector();
-        badge.textContent = 'Сохранено';
+        const savedLabel = tr('sync.saved');
+        badge.textContent = savedLabel;
         setTimeout(() => {
-          if (badge.textContent === 'Сохранено') badge.textContent = '';
+          if (badge.textContent === savedLabel) badge.textContent = '';
         }, 1600);
       } catch (err) {
-        badge.textContent = 'Ошибка';
-        toast(`Ошибка сохранения: ${err.message}`, 'err');
+        badge.textContent = tr('sync.error');
+        toast(tr('toast.saveErr', { msg: err.message }), 'err');
       }
     }, 95);
   }
@@ -727,17 +1050,17 @@
     renderPresets();
     renderLivePreview();
     scheduleSave();
-    toast('Палитра перекрашена под выбранный цвет', 'ok');
+    toast(tr('toast.monoDone'), 'ok');
   }
 
   async function handleWallpaperFile(file) {
     if (!file) return;
     if (!file.type.startsWith('image/')) {
-      toast('Выбери файл изображения (PNG, JPG, WebP, GIF)', 'err');
+      toast(tr('toast.wpBadType'), 'err');
       return;
     }
     if (file.size > 25 * 1024 * 1024) {
-      toast('Файл больше 25 МБ', 'err');
+      toast(tr('toast.wpTooBig'), 'err');
       return;
     }
     const reader = new FileReader();
@@ -754,9 +1077,9 @@
         renderWallpapers();
         renderLivePreview();
         scheduleSave();
-        toast('Обои загружены и применены', 'ok');
+        toast(tr('toast.wpUploaded'), 'ok');
       } catch (err) {
-        toast(`Ошибка загрузки: ${err.message}`, 'err');
+        toast(tr('toast.uploadErr', { msg: err.message }), 'err');
       }
     };
     reader.readAsDataURL(file);
@@ -766,11 +1089,11 @@
     if (!file) return;
     const ext = (file.name.split('.').pop() || '').toLowerCase();
     if (!['ttf', 'otf', 'woff', 'woff2'].includes(ext)) {
-      toast('Поддерживаются .ttf, .otf, .woff и .woff2', 'err');
+      toast(tr('toast.fontBadType'), 'err');
       return;
     }
     if (file.size > 15 * 1024 * 1024) {
-      toast('Файл шрифта больше 15 МБ', 'err');
+      toast(tr('toast.fontTooBig'), 'err');
       return;
     }
     const reader = new FileReader();
@@ -785,9 +1108,9 @@
         renderFonts();
         renderLivePreview();
         scheduleSave();
-        toast('Свой шрифт загружен и применён', 'ok');
+        toast(tr('toast.fontUploaded'), 'ok');
       } catch (err) {
-        toast(`Ошибка загрузки шрифта: ${err.message}`, 'err');
+        toast(tr('toast.uploadErr', { msg: err.message }), 'err');
       }
     };
     reader.readAsDataURL(file);
@@ -844,7 +1167,7 @@
       state.theme.enabled = e.target.checked;
       renderLivePreview();
       scheduleSave();
-      toast(state.theme.enabled ? 'Тема включена' : 'Тема временно выключена');
+      toast(tr(state.theme.enabled ? 'toast.themeOn' : 'toast.themeOff'));
     });
 
     document.querySelectorAll('[data-path]').forEach((el) => {
@@ -938,9 +1261,9 @@
     document.getElementById('btnCopyCss').addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(state.generatedCss || '');
-        toast('CSS скопирован в буфер', 'ok');
+        toast(tr('toast.cssCopied'), 'ok');
       } catch (_) {
-        toast('Не удалось скопировать', 'err');
+        toast(tr('toast.copyErr'), 'err');
       }
     });
 
@@ -951,7 +1274,7 @@
       a.download = `${(state.theme.name || 'agy-theme').toLowerCase().replace(/[^a-z0-9-_]+/g, '-')}.agytheme.json`;
       a.click();
       URL.revokeObjectURL(a.href);
-      toast('Тема экспортирована', 'ok');
+      toast(tr('toast.exported'), 'ok');
     });
 
     const importInput = document.getElementById('importFileInput');
@@ -969,9 +1292,9 @@
           renderPresets();
           renderLivePreview();
           scheduleSave();
-          toast('Тема импортирована', 'ok');
+          toast(tr('toast.imported'), 'ok');
         } catch (_) {
-          toast('Некорректный JSON-файл темы', 'err');
+          toast(tr('toast.badJson'), 'err');
         }
       };
       reader.readAsText(file);
@@ -991,14 +1314,14 @@
         state.status = resp.status;
         renderStatus();
         if (resp.mode === 'staged') {
-          toast('Патч готов! Перезапускаю Antigravity для применения...', 'ok');
+          toast(tr('toast.patchRestart'), 'ok');
           await api('/api/restart', { method: 'POST' });
           setTimeout(async () => {
             try {
               state.status = await api('/api/status');
               renderStatus();
               if (state.status?.patched && !state.status?.hasStaged) {
-                toast('Патч применён! Live Sync активен.', 'ok');
+                toast(tr('toast.patchLive'), 'ok');
               }
             } catch (_) {}
           }, 4500);
@@ -1006,7 +1329,7 @@
           toast(resp.message, 'ok');
         }
       } catch (err) {
-        toast(`Ошибка патча: ${err.message}`, 'err');
+        toast(tr('toast.patchErr', { msg: err.message }), 'err');
       } finally {
         btn.disabled = false;
       }
@@ -1020,7 +1343,7 @@
         state.status = resp.status;
         renderStatus();
         if (resp.mode === 'staged-restore') {
-          toast('Оригинал подготовлен! Перезапускаю Antigravity...', 'ok');
+          toast(tr('toast.restoreRestart'), 'ok');
           await api('/api/restart', { method: 'POST' });
           setTimeout(async () => {
             try {
@@ -1032,7 +1355,7 @@
           toast(resp.message, 'ok');
         }
       } catch (err) {
-        toast(`Ошибка восстановления: ${err.message}`, 'err');
+        toast(tr('toast.restoreErr', { msg: err.message }), 'err');
       } finally {
         btn.disabled = false;
       }
@@ -1049,16 +1372,22 @@
           } catch (_) {}
         }, 4200);
       } catch (err) {
-        toast(`Ошибка перезапуска: ${err.message}`, 'err');
+        toast(tr('toast.restartErr', { msg: err.message }), 'err');
       }
     });
   }
 
   async function init() {
+    applyI18nToDom();
     bindEvents();
     try {
       const data = await api('/api/state');
       state = { ...state, ...data };
+      const detected = detectLang(data.systemLocale);
+      if (detected !== currentLang) {
+        currentLang = detected;
+        applyI18nToDom();
+      }
       renderStatus();
       renderPresets();
       renderWallpapers();
@@ -1068,7 +1397,7 @@
       syncControlsFromTheme();
       renderLivePreview();
     } catch (err) {
-      toast(`Не удалось загрузить состояние: ${err.message}`, 'err');
+      toast(tr('toast.loadErr', { msg: err.message }), 'err');
     }
   }
 

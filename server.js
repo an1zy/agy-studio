@@ -292,6 +292,7 @@ function createServer() {
           wallpapers: listWallpapers(),
           customFonts: listCustomFonts(),
           systemFonts: listSystemFonts(),
+          systemLocale: Intl.DateTimeFormat().resolvedOptions().locale || 'en-US',
           detectedVars: readDetectedVars(),
           generatedCss,
         });

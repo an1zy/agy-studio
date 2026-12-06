@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,7 +8,7 @@
 </head>
 <body>
   <div class="workbench">
-    <!-- 44px Unified Desktop Toolbar (Figma / macOS Pro style) -->
+    <!-- 44px Unified Desktop Toolbar -->
     <header class="toolbar">
       <div class="toolbar-left">
         <div class="app-icon" aria-hidden="true">
@@ -21,56 +21,56 @@
         <span class="toolbar-sep" aria-hidden="true"></span>
         <span class="status-inline" id="patchStatusPill">
           <span class="status-dot" id="brandDot"></span>
-          <span id="patchStatusText">Проверка</span>
+          <span id="patchStatusText" data-i18n="status.checking">Checking</span>
         </span>
         <span class="sync-text" id="syncBadge"></span>
       </div>
 
       <!-- Centered Sliding Segmented Preview Switcher -->
       <div class="toolbar-center">
-        <div class="seg-control" id="previewViewControl" role="tablist" aria-label="Режим предпросмотра">
+        <div class="seg-control" id="previewViewControl" role="tablist" aria-label="Preview view">
           <span class="seg-indicator" aria-hidden="true"></span>
-          <button type="button" data-preview-view="home" class="active" role="tab" aria-selected="true">Главный</button>
-          <button type="button" data-preview-view="models" role="tab" aria-selected="false">Модели</button>
-          <button type="button" data-preview-view="chat" role="tab" aria-selected="false">Чат</button>
+          <button type="button" data-preview-view="home" class="active" role="tab" aria-selected="true" data-i18n="preview.home">Home</button>
+          <button type="button" data-preview-view="models" role="tab" aria-selected="false" data-i18n="preview.models">Models</button>
+          <button type="button" data-preview-view="chat" role="tab" aria-selected="false" data-i18n="preview.chat">Chat</button>
         </div>
       </div>
 
       <div class="toolbar-right">
-        <label class="apple-switch-wrap" title="Включить или временно выключить тему в Antigravity">
-          <span class="switch-caption">Активна</span>
+        <label class="apple-switch-wrap" data-i18n-title="toolbar.activeTitle" title="Enable or temporarily disable theme">
+          <span class="switch-caption" data-i18n="toolbar.active">Active</span>
           <span class="apple-switch">
             <input type="checkbox" id="masterEnabled" checked />
             <span class="apple-switch-track"></span>
           </span>
         </label>
 
-        <button class="btn btn-ghost" id="btnRestore" title="Восстановить оригинальный Antigravity">
-          Сбросить
+        <button class="btn btn-ghost" id="btnRestore" data-i18n="toolbar.restore" data-i18n-title="toolbar.restoreTitle" title="Restore original Antigravity">
+          Restore
         </button>
 
-        <button class="btn btn-warn hidden" id="btnRestart">
-          Перезапустить
+        <button class="btn btn-warn hidden" id="btnRestart" data-i18n="toolbar.restart">
+          Restart
         </button>
 
         <button class="btn btn-primary" id="btnPatch">
-          <span id="btnPatchLabel">Применить патч</span>
+          <span id="btnPatchLabel" data-i18n="toolbar.applyPatch">Apply patch</span>
         </button>
       </div>
     </header>
 
     <!-- Full-Bleed Split Workspace -->
     <div class="workspace">
-      <!-- Left 332px Figma-style Inspector -->
+      <!-- Left 332px Inspector -->
       <aside class="inspector">
-        <nav class="inspector-tabs" id="inspectorTabs" role="tablist" aria-label="Секции настроек">
+        <nav class="inspector-tabs" id="inspectorTabs" role="tablist" aria-label="Settings sections">
           <span class="tab-indicator" aria-hidden="true"></span>
-          <button class="tab-btn active" data-tab="presets" role="tab" aria-selected="true">Темы</button>
-          <button class="tab-btn" data-tab="glass" role="tab" aria-selected="false">Стекло</button>
-          <button class="tab-btn" data-tab="colors" role="tab" aria-selected="false">Цвета</button>
-          <button class="tab-btn" data-tab="background" role="tab" aria-selected="false">Фон</button>
-          <button class="tab-btn" data-tab="layout" role="tab" aria-selected="false">Шрифт</button>
-          <button class="tab-btn" data-tab="css" role="tab" aria-selected="false">CSS</button>
+          <button class="tab-btn active" data-tab="presets" role="tab" aria-selected="true" data-i18n="tab.presets">Themes</button>
+          <button class="tab-btn" data-tab="glass" role="tab" aria-selected="false" data-i18n="tab.glass">Glass</button>
+          <button class="tab-btn" data-tab="colors" role="tab" aria-selected="false" data-i18n="tab.colors">Colors</button>
+          <button class="tab-btn" data-tab="background" role="tab" aria-selected="false" data-i18n="tab.background">Backdrop</button>
+          <button class="tab-btn" data-tab="layout" role="tab" aria-selected="false" data-i18n="tab.layout">Type</button>
+          <button class="tab-btn" data-tab="css" role="tab" aria-selected="false" data-i18n="tab.css">CSS</button>
         </nav>
 
         <div class="inspector-body">
@@ -78,36 +78,36 @@
           <section class="tab-panel active" data-panel="presets">
             <div class="prop-section">
               <div class="sec-row">
-                <h2 class="sec-title">Готовые темы</h2>
+                <h2 class="sec-title" data-i18n="presets.title">Presets</h2>
                 <span class="sec-meta" id="presetCountMeta">11</span>
               </div>
               <div class="preset-grid" id="presetGrid"></div>
             </div>
 
             <div class="prop-section">
-              <h2 class="sec-title">Быстрая палитра из одного цвета</h2>
+              <h2 class="sec-title" data-i18n="presets.monoTitle">Quick monochrome palette</h2>
               <div class="mono-row">
-                <label class="swatch-btn" title="Базовый цвет">
+                <label class="swatch-btn" data-i18n-title="presets.baseColor" title="Base color">
                   <input type="color" id="monoBaseColor" value="#fafafa" />
                 </label>
-                <button class="btn btn-secondary flex-1" id="btnGenerateMono">Подобрать всю палитру</button>
+                <button class="btn btn-secondary flex-1" id="btnGenerateMono" data-i18n="presets.monoBtn">Generate palette</button>
               </div>
             </div>
 
             <div class="prop-section">
-              <h2 class="sec-title">Файл темы</h2>
+              <h2 class="sec-title" data-i18n="presets.fileTitle">Theme file</h2>
               <div class="action-pair">
-                <button class="btn btn-secondary flex-1" id="btnExportTheme">Экспорт</button>
-                <button class="btn btn-secondary flex-1" id="btnImportTheme">Импорт</button>
+                <button class="btn btn-secondary flex-1" id="btnExportTheme" data-i18n="presets.export">Export</button>
+                <button class="btn btn-secondary flex-1" id="btnImportTheme" data-i18n="presets.import">Import</button>
                 <input type="file" id="importFileInput" accept=".json" class="hidden" />
               </div>
-              <button class="btn btn-subtle w-full mt-6" id="btnOpenThemeDir">Открыть папку конфигов</button>
+              <button class="btn btn-subtle w-full mt-6" id="btnOpenThemeDir" data-i18n="presets.openDir">Open config folder</button>
             </div>
 
             <div class="prop-section prop-section-last">
               <div class="path-foot">
-                <span>Путь</span>
-                <code id="installPathLabel">Поиск...</code>
+                <span data-i18n="presets.path">Path</span>
+                <code id="installPathLabel">Scanning...</code>
               </div>
             </div>
           </section>
@@ -116,7 +116,7 @@
           <section class="tab-panel" data-panel="glass">
             <div class="prop-section">
               <label class="toggle-row">
-                <span>Эффект стекла</span>
+                <span data-i18n="glass.enable">Glass effect</span>
                 <span class="apple-switch">
                   <input type="checkbox" data-path="glass.enabled" />
                   <span class="apple-switch-track"></span>
@@ -135,26 +135,26 @@
 
             <div class="prop-section">
               <div class="sec-row">
-                <h2 class="sec-title">Меню моделей и попапы</h2>
-                <button type="button" class="text-action" id="btnFocusModelPreview">Показать</button>
+                <h2 class="sec-title" data-i18n="glass.popovers">Model picker &amp; popovers</h2>
+                <button type="button" class="text-action" id="btnFocusModelPreview" data-i18n="glass.showPreview">Preview</button>
               </div>
               <div class="prop-slider">
                 <div class="prop-slider-head">
-                  <span>Плотность</span>
+                  <span data-i18n="glass.opacity">Opacity</span>
                   <span class="prop-val" data-val="surfaces.popoverOpacity">18%</span>
                 </div>
                 <input type="range" min="4" max="95" data-path="surfaces.popoverOpacity" data-unit="%" />
               </div>
               <div class="prop-slider">
                 <div class="prop-slider-head">
-                  <span>Размытие</span>
+                  <span data-i18n="glass.blur">Blur</span>
                   <span class="prop-val" data-val="surfaces.popoverBlur">26px</span>
                 </div>
                 <input type="range" min="0" max="48" data-path="surfaces.popoverBlur" data-unit="px" />
               </div>
               <div class="prop-slider">
                 <div class="prop-slider-head">
-                  <span>Контур</span>
+                  <span data-i18n="glass.border">Border</span>
                   <span class="prop-val" data-val="surfaces.popoverBorderOpacity">22%</span>
                 </div>
                 <input type="range" min="0" max="75" data-path="surfaces.popoverBorderOpacity" data-unit="%" />
@@ -162,17 +162,17 @@
             </div>
 
             <div class="prop-section">
-              <h2 class="sec-title">Боковая панель</h2>
+              <h2 class="sec-title" data-i18n="glass.sidebar">Sidebar</h2>
               <div class="prop-slider">
                 <div class="prop-slider-head">
-                  <span>Плотность</span>
+                  <span data-i18n="glass.opacity">Opacity</span>
                   <span class="prop-val" data-val="surfaces.sidebarOpacity">26%</span>
                 </div>
                 <input type="range" min="4" max="96" data-path="surfaces.sidebarOpacity" data-unit="%" />
               </div>
               <div class="prop-slider">
                 <div class="prop-slider-head">
-                  <span>Размытие</span>
+                  <span data-i18n="glass.blur">Blur</span>
                   <span class="prop-val" data-val="surfaces.sidebarBlur">24px</span>
                 </div>
                 <input type="range" min="0" max="48" data-path="surfaces.sidebarBlur" data-unit="px" />
@@ -180,24 +180,24 @@
             </div>
 
             <div class="prop-section">
-              <h2 class="sec-title">Поле ввода</h2>
+              <h2 class="sec-title" data-i18n="glass.composer">Composer</h2>
               <div class="prop-slider">
                 <div class="prop-slider-head">
-                  <span>Плотность</span>
+                  <span data-i18n="glass.opacity">Opacity</span>
                   <span class="prop-val" data-val="surfaces.composerOpacity">22%</span>
                 </div>
                 <input type="range" min="4" max="96" data-path="surfaces.composerOpacity" data-unit="%" />
               </div>
               <div class="prop-slider">
                 <div class="prop-slider-head">
-                  <span>Размытие</span>
+                  <span data-i18n="glass.blur">Blur</span>
                   <span class="prop-val" data-val="surfaces.composerBlur">24px</span>
                 </div>
                 <input type="range" min="0" max="48" data-path="surfaces.composerBlur" data-unit="px" />
               </div>
               <div class="prop-slider">
                 <div class="prop-slider-head">
-                  <span>Свечение</span>
+                  <span data-i18n="glass.glow">Glow</span>
                   <span class="prop-val" data-val="glass.glowStrength">16%</span>
                 </div>
                 <input type="range" min="0" max="100" data-path="glass.glowStrength" data-unit="%" />
@@ -205,24 +205,24 @@
             </div>
 
             <div class="prop-section">
-              <h2 class="sec-title">Шапка и код</h2>
+              <h2 class="sec-title" data-i18n="glass.headerCode">Header &amp; code</h2>
               <div class="prop-slider">
                 <div class="prop-slider-head">
-                  <span>Плотность шапки</span>
+                  <span data-i18n="glass.headerOpacity">Header opacity</span>
                   <span class="prop-val" data-val="surfaces.topbarOpacity">42%</span>
                 </div>
                 <input type="range" min="4" max="96" data-path="surfaces.topbarOpacity" data-unit="%" />
               </div>
               <div class="prop-slider">
                 <div class="prop-slider-head">
-                  <span>Размытие шапки</span>
+                  <span data-i18n="glass.headerBlur">Header blur</span>
                   <span class="prop-val" data-val="surfaces.topbarBlur">20px</span>
                 </div>
                 <input type="range" min="0" max="48" data-path="surfaces.topbarBlur" data-unit="px" />
               </div>
               <div class="prop-slider">
                 <div class="prop-slider-head">
-                  <span>Плотность блоков кода</span>
+                  <span data-i18n="glass.codeOpacity">Code block opacity</span>
                   <span class="prop-val" data-val="surfaces.codeOpacity">44%</span>
                 </div>
                 <input type="range" min="6" max="96" data-path="surfaces.codeOpacity" data-unit="%" />
@@ -230,24 +230,24 @@
             </div>
 
             <div class="prop-section prop-section-last">
-              <h2 class="sec-title">Оптика и окно</h2>
+              <h2 class="sec-title" data-i18n="glass.optics">Optics &amp; window</h2>
               <div class="prop-slider">
                 <div class="prop-slider-head">
-                  <span>Насыщенность</span>
+                  <span data-i18n="glass.saturation">Saturation</span>
                   <span class="prop-val" data-val="glass.saturation">165%</span>
                 </div>
                 <input type="range" min="100" max="240" data-path="glass.saturation" data-unit="%" />
               </div>
               <div class="prop-slider">
                 <div class="prop-slider-head">
-                  <span>Яркость граней</span>
+                  <span data-i18n="glass.edgeBrightness">Edge brightness</span>
                   <span class="prop-val" data-val="glass.borderOpacity">16%</span>
                 </div>
                 <input type="range" min="0" max="75" data-path="glass.borderOpacity" data-unit="%" />
               </div>
 
               <label class="toggle-row">
-                <span>Зернистость стекла</span>
+                <span data-i18n="glass.grain">Film grain</span>
                 <span class="apple-switch">
                   <input type="checkbox" data-path="glass.grain" />
                   <span class="apple-switch-track"></span>
@@ -255,7 +255,7 @@
               </label>
 
               <label class="toggle-row">
-                <span>Точечная сетка</span>
+                <span data-i18n="glass.dotGrid">Dot grid</span>
                 <span class="apple-switch">
                   <input type="checkbox" data-path="glass.dotGrid" />
                   <span class="apple-switch-track"></span>
@@ -263,7 +263,7 @@
               </label>
 
               <label class="toggle-row">
-                <span>Световой блик кромки</span>
+                <span data-i18n="glass.specular">Specular edge</span>
                 <span class="apple-switch">
                   <input type="checkbox" data-path="glass.specularHighlight" />
                   <span class="apple-switch-track"></span>
@@ -271,7 +271,7 @@
               </label>
 
               <label class="toggle-row">
-                <span>Подсветка при вводе</span>
+                <span data-i18n="glass.composerGlow">Composer focus glow</span>
                 <span class="apple-switch">
                   <input type="checkbox" data-path="glass.composerGlow" />
                   <span class="apple-switch-track"></span>
@@ -279,9 +279,9 @@
               </label>
 
               <div class="select-row mt-8">
-                <span>Материал Windows 11</span>
+                <span data-i18n="glass.winMaterial">Windows 11 material</span>
                 <select data-path="window.material">
-                  <option value="none">Выключен</option>
+                  <option value="none" data-i18n="glass.matOff">Off</option>
                   <option value="acrylic">Acrylic</option>
                   <option value="mica">Mica</option>
                   <option value="tabbed">Mica Alt</option>
@@ -290,7 +290,7 @@
 
               <div class="prop-slider mt-8">
                 <div class="prop-slider-head">
-                  <span>Прозрачность окна</span>
+                  <span data-i18n="glass.winOpacity">Window opacity</span>
                   <span class="prop-val" data-val="window.opacity">100%</span>
                 </div>
                 <input type="range" min="70" max="100" data-path="window.opacity" data-unit="%" />
@@ -301,31 +301,31 @@
           <!-- TAB: COLORS -->
           <section class="tab-panel" data-panel="colors">
             <div class="prop-section">
-              <h2 class="sec-title">Поверхности</h2>
+              <h2 class="sec-title" data-i18n="colors.surfaces">Surfaces</h2>
               <div class="color-list">
                 <label class="color-row">
-                  <span>Основной фон</span>
+                  <span data-i18n="colors.bgPrimary">Primary background</span>
                   <div class="color-chip">
                     <input type="color" data-path="colors.bgPrimary" />
                     <input type="text" data-hex="colors.bgPrimary" spellcheck="false" />
                   </div>
                 </label>
                 <label class="color-row">
-                  <span>Вторичный фон</span>
+                  <span data-i18n="colors.bgSecondary">Secondary background</span>
                   <div class="color-chip">
                     <input type="color" data-path="colors.bgSecondary" />
                     <input type="text" data-hex="colors.bgSecondary" spellcheck="false" />
                   </div>
                 </label>
                 <label class="color-row">
-                  <span>Сайдбар</span>
+                  <span data-i18n="colors.surface">Sidebar</span>
                   <div class="color-chip">
                     <input type="color" data-path="colors.surface" />
                     <input type="text" data-hex="colors.surface" spellcheck="false" />
                   </div>
                 </label>
                 <label class="color-row">
-                  <span>Меню и ввод</span>
+                  <span data-i18n="colors.surfaceElevated">Menus &amp; composer</span>
                   <div class="color-chip">
                     <input type="color" data-path="colors.surfaceElevated" />
                     <input type="text" data-hex="colors.surfaceElevated" spellcheck="false" />
@@ -335,38 +335,38 @@
             </div>
 
             <div class="prop-section">
-              <h2 class="sec-title">Акценты и текст</h2>
+              <h2 class="sec-title" data-i18n="colors.accentsText">Accents &amp; text</h2>
               <div class="color-list">
                 <label class="color-row">
-                  <span>Главный акцент</span>
+                  <span data-i18n="colors.accent">Primary accent</span>
                   <div class="color-chip">
                     <input type="color" data-path="colors.accent" />
                     <input type="text" data-hex="colors.accent" spellcheck="false" />
                   </div>
                 </label>
                 <label class="color-row">
-                  <span>Доп. акцент</span>
+                  <span data-i18n="colors.accentSecondary">Secondary accent</span>
                   <div class="color-chip">
                     <input type="color" data-path="colors.accentSecondary" />
                     <input type="text" data-hex="colors.accentSecondary" spellcheck="false" />
                   </div>
                 </label>
                 <label class="color-row">
-                  <span>Основной текст</span>
+                  <span data-i18n="colors.textPrimary">Primary text</span>
                   <div class="color-chip">
                     <input type="color" data-path="colors.textPrimary" />
                     <input type="text" data-hex="colors.textPrimary" spellcheck="false" />
                   </div>
                 </label>
                 <label class="color-row">
-                  <span>Вторичный текст</span>
+                  <span data-i18n="colors.textMuted">Muted text</span>
                   <div class="color-chip">
                     <input type="color" data-path="colors.textMuted" />
                     <input type="text" data-hex="colors.textMuted" spellcheck="false" />
                   </div>
                 </label>
                 <label class="color-row">
-                  <span>Грани стекла</span>
+                  <span data-i18n="colors.border">Glass border</span>
                   <div class="color-chip">
                     <input type="color" data-path="colors.border" />
                     <input type="text" data-hex="colors.border" spellcheck="false" />
@@ -378,7 +378,7 @@
             <div class="prop-section prop-section-last">
               <div class="prop-slider">
                 <div class="prop-slider-head">
-                  <span>Тонировка по краям</span>
+                  <span data-i18n="colors.edgeTint">Edge tint</span>
                   <span class="prop-val" data-val="colors.fullTintIntensity">10%</span>
                 </div>
                 <input type="range" min="0" max="100" data-path="colors.fullTintIntensity" data-unit="%" />
@@ -389,33 +389,33 @@
           <!-- TAB: BACKGROUND -->
           <section class="tab-panel" data-panel="background">
             <div class="prop-section">
-              <h2 class="sec-title">Тип фона</h2>
+              <h2 class="sec-title" data-i18n="bg.type">Background type</h2>
               <div class="seg-control seg-full" id="bgModeControl">
                 <span class="seg-indicator" aria-hidden="true"></span>
-                <button type="button" data-bg-mode="solid">Цвет</button>
-                <button type="button" data-bg-mode="mesh" class="active">Градиент</button>
-                <button type="button" data-bg-mode="image">Обои</button>
+                <button type="button" data-bg-mode="solid" data-i18n="bg.solid">Solid</button>
+                <button type="button" data-bg-mode="mesh" class="active" data-i18n="bg.mesh">Gradient</button>
+                <button type="button" data-bg-mode="image" data-i18n="bg.image">Wallpaper</button>
               </div>
 
               <!-- Mesh -->
               <div id="bgMeshSection" class="sub-pane mt-12">
                 <div class="color-list">
                   <label class="color-row">
-                    <span>Пятно 1</span>
+                    <span data-i18n="bg.glow1">Glow 1</span>
                     <div class="color-chip">
                       <input type="color" data-path="background.meshColor1" />
                       <input type="text" data-hex="background.meshColor1" spellcheck="false" />
                     </div>
                   </label>
                   <label class="color-row">
-                    <span>Пятно 2</span>
+                    <span data-i18n="bg.glow2">Glow 2</span>
                     <div class="color-chip">
                       <input type="color" data-path="background.meshColor2" />
                       <input type="text" data-hex="background.meshColor2" spellcheck="false" />
                     </div>
                   </label>
                   <label class="color-row">
-                    <span>Пятно 3</span>
+                    <span data-i18n="bg.glow3">Glow 3</span>
                     <div class="color-chip">
                       <input type="color" data-path="background.meshColor3" />
                       <input type="text" data-hex="background.meshColor3" spellcheck="false" />
@@ -423,7 +423,7 @@
                   </label>
                 </div>
                 <label class="toggle-row mt-8">
-                  <span>Плавный перелив</span>
+                  <span data-i18n="bg.animateMesh">Ambient drift</span>
                   <span class="apple-switch">
                     <input type="checkbox" data-path="background.animateMesh" />
                     <span class="apple-switch-track"></span>
@@ -435,14 +435,14 @@
               <div id="bgImageSection" class="sub-pane hidden mt-12">
                 <div class="dropzone" id="wallpaperDropzone">
                   <input type="file" id="wallpaperFileInput" accept="image/png,image/jpeg,image/webp,image/gif,image/avif" class="hidden" />
-                  <span>Загрузить PNG, JPG, WebP или GIF</span>
+                  <span data-i18n="bg.uploadWp">Upload PNG, JPG, WebP or GIF</span>
                 </div>
 
                 <div class="wallpaper-gallery" id="wallpaperGallery"></div>
 
                 <div class="prop-slider mt-12">
                   <div class="prop-slider-head">
-                    <span>Яркость обоев</span>
+                    <span data-i18n="bg.wpOpacity">Wallpaper brightness</span>
                     <span class="prop-val" data-val="background.imageOpacity">82%</span>
                   </div>
                   <input type="range" min="10" max="100" data-path="background.imageOpacity" data-unit="%" />
@@ -450,35 +450,35 @@
 
                 <div class="prop-slider">
                   <div class="prop-slider-head">
-                    <span>Размытие обоев</span>
+                    <span data-i18n="bg.wpBlur">Wallpaper blur</span>
                     <span class="prop-val" data-val="background.imageBlur">5px</span>
                   </div>
                   <input type="range" min="0" max="32" data-path="background.imageBlur" data-unit="px" />
                 </div>
 
                 <div class="select-row">
-                  <span>Заполнение</span>
+                  <span data-i18n="bg.fit">Fit</span>
                   <select data-path="background.fit">
                     <option value="cover">Cover</option>
                     <option value="contain">Contain</option>
-                    <option value="repeat">Плитка</option>
+                    <option value="repeat" data-i18n="bg.tile">Tile</option>
                   </select>
                 </div>
               </div>
             </div>
 
             <div class="prop-section prop-section-last">
-              <h2 class="sec-title">Затемнение</h2>
+              <h2 class="sec-title" data-i18n="bg.dimming">Dimming</h2>
               <div class="prop-slider">
                 <div class="prop-slider-head">
-                  <span>Вуаль поверх фона</span>
+                  <span data-i18n="bg.darken">Backdrop veil</span>
                   <span class="prop-val" data-val="background.darkenOverlay">18%</span>
                 </div>
                 <input type="range" min="0" max="90" data-path="background.darkenOverlay" data-unit="%" />
               </div>
               <div class="prop-slider">
                 <div class="prop-slider-head">
-                  <span>Виньетка</span>
+                  <span data-i18n="bg.vignette">Vignette</span>
                   <span class="prop-val" data-val="background.vignette">24%</span>
                 </div>
                 <input type="range" min="0" max="90" data-path="background.vignette" data-unit="%" />
@@ -489,33 +489,33 @@
           <!-- TAB: FONTS & LAYOUT -->
           <section class="tab-panel" data-panel="layout">
             <div class="prop-section">
-              <h2 class="sec-title">Шрифты</h2>
+              <h2 class="sec-title" data-i18n="layout.fonts">Fonts</h2>
               <div class="select-row">
-                <span>Интерфейс</span>
+                <span data-i18n="layout.uiFont">Interface</span>
                 <select id="uiFontSelect" data-path="layout.fontFamily">
-                  <option value="default">По умолчанию</option>
+                  <option value="default" data-i18n="layout.default">Default</option>
                 </select>
               </div>
               <div class="select-row mt-8">
-                <span>Код</span>
+                <span data-i18n="layout.codeFont">Code</span>
                 <select id="monoFontSelect" data-path="layout.monoFont">
-                  <option value="default">По умолчанию</option>
+                  <option value="default" data-i18n="layout.default">Default</option>
                 </select>
               </div>
 
               <div class="dropzone mt-10" id="fontDropzone">
                 <input type="file" id="fontFileInput" accept=".ttf,.otf,.woff,.woff2" class="hidden" />
-                <span>Добавить .ttf, .otf, .woff2</span>
+                <span data-i18n="layout.uploadFont">Add .ttf, .otf, .woff2</span>
               </div>
 
               <div class="font-list" id="customFontList"></div>
             </div>
 
             <div class="prop-section prop-section-last">
-              <h2 class="sec-title">Геометрия</h2>
+              <h2 class="sec-title" data-i18n="layout.geometry">Geometry</h2>
               <div class="prop-slider">
                 <div class="prop-slider-head">
-                  <span>Скругление углов</span>
+                  <span data-i18n="layout.radius">Corner radius</span>
                   <span class="prop-val" data-val="layout.radius">14px</span>
                 </div>
                 <input type="range" min="0" max="26" data-path="layout.radius" data-unit="px" />
@@ -523,14 +523,14 @@
 
               <div class="prop-slider">
                 <div class="prop-slider-head">
-                  <span>Ширина сайдбара</span>
+                  <span data-i18n="layout.sidebarWidth">Sidebar width</span>
                   <span class="prop-val" data-val="layout.sidebarWidth">0px</span>
                 </div>
                 <input type="range" min="0" max="360" step="10" data-path="layout.sidebarWidth" data-unit="px" />
               </div>
 
               <label class="toggle-row">
-                <span>Компактный список</span>
+                <span data-i18n="layout.compact">Compact sidebar</span>
                 <span class="apple-switch">
                   <input type="checkbox" data-path="layout.compactSidebar" />
                   <span class="apple-switch-track"></span>
@@ -538,7 +538,7 @@
               </label>
 
               <label class="toggle-row">
-                <span>Скрыть логотип в центре</span>
+                <span data-i18n="layout.hideWatermark">Hide center watermark</span>
                 <span class="apple-switch">
                   <input type="checkbox" data-path="layout.hideWatermark" />
                   <span class="apple-switch-track"></span>
@@ -546,7 +546,7 @@
               </label>
 
               <label class="toggle-row">
-                <span>Тонкий скроллбар</span>
+                <span data-i18n="layout.scrollbar">Slim scrollbar</span>
                 <span class="apple-switch">
                   <input type="checkbox" data-path="layout.customScrollbar" />
                   <span class="apple-switch-track"></span>
@@ -558,22 +558,23 @@
           <!-- TAB: CSS -->
           <section class="tab-panel" data-panel="css">
             <div class="prop-section">
-              <h2 class="sec-title">Свой CSS</h2>
+              <h2 class="sec-title" data-i18n="css.custom">Custom CSS</h2>
               <textarea
                 id="customCssInput"
                 class="code-editor"
                 rows="8"
                 spellcheck="false"
-                placeholder="/* Применяется поверх темы на лету */"
+                data-i18n-placeholder="css.placeholder"
+                placeholder="/* Applied live on top of theme */"
               ></textarea>
             </div>
 
             <div class="prop-section">
               <div class="sec-row">
-                <h2 class="sec-title">Итоговый CSS</h2>
+                <h2 class="sec-title" data-i18n="css.compiled">Compiled CSS</h2>
                 <div class="inline-meta">
                   <span class="sec-meta" id="cssSizeMeta">0 KB</span>
-                  <button class="text-action" id="btnCopyCss">Копировать</button>
+                  <button class="text-action" id="btnCopyCss" data-i18n="css.copy">Copy</button>
                 </div>
               </div>
               <pre class="code-preview" id="generatedCssPreview"></pre>
@@ -581,7 +582,7 @@
 
             <div class="prop-section prop-section-last">
               <div class="sec-row">
-                <h2 class="sec-title">Токены Antigravity</h2>
+                <h2 class="sec-title" data-i18n="css.tokens">Antigravity tokens</h2>
                 <span class="sec-meta" id="detectedVarsMeta">0</span>
               </div>
               <div class="vars-list" id="detectedVarsList"></div>
@@ -590,7 +591,7 @@
         </div>
       </aside>
 
-      <!-- Right Full-Bleed Canvas Artboard (Figma style) -->
+      <!-- Right Full-Bleed Canvas Artboard -->
       <main class="canvas-stage">
         <div class="agy-mockup" id="agyMockup">
           <div class="mock-bg-layer" id="mockBgLayer"></div>
@@ -675,16 +676,16 @@
               </div>
 
               <div class="mock-chat-view hidden" id="mockChatView">
-                <div class="mock-msg mock-msg-user">
-                  Настрой стекло для выбора моделей и поставь свои обои
+                <div class="mock-msg mock-msg-user" data-i18n="mock.userMsg">
+                  Set up full glass on the model picker and apply my wallpaper
                 </div>
                 <div class="mock-msg mock-msg-ai">
-                  <p>Готово — все поверхности настраиваются отдельно и обновляются на лету.</p>
+                  <p data-i18n="mock.aiMsg">Done — every surface can be tuned independently and hot-reloads live.</p>
                   <pre class="mock-code"><code>backdrop-filter: blur(24px) saturate(165%);
 border: 1px solid rgba(255, 255, 255, 0.16);</code></pre>
                   <div class="mock-msg-actions">
-                    <span class="mock-chip">Применить</span>
-                    <span class="mock-chip-ghost">Копировать</span>
+                    <span class="mock-chip" data-i18n="mock.apply">Apply</span>
+                    <span class="mock-chip-ghost" data-i18n="mock.copy">Copy</span>
                   </div>
                 </div>
               </div>
