@@ -1396,6 +1396,17 @@
       renderCssInspector();
       syncControlsFromTheme();
       renderLivePreview();
+      const params = new URLSearchParams(window.location.search);
+      const initTab = params.get('tab');
+      if (initTab) {
+        const tabBtn = document.querySelector(`.tab-btn[data-tab="${initTab}"]`);
+        if (tabBtn) tabBtn.click();
+      }
+      const initView = params.get('view');
+      if (initView && ['home', 'models', 'chat'].includes(initView)) {
+        setPreviewView(initView);
+      }
+      requestAnimationFrame(syncAllIndicators);
     } catch (err) {
       toast(tr('toast.loadErr', { msg: err.message }), 'err');
     }
