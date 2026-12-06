@@ -6,7 +6,7 @@
 
 [![Node.js](https://img.shields.io/badge/node-18%2B-18181b?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org/)
 [![Dependencies](https://img.shields.io/badge/deps-0-18181b?style=for-the-badge)](package.json)
-[![Windows](https://img.shields.io/badge/windows-10%20%2F%2011-18181b?style=for-the-badge)](README.ru.md)
+[![Platforms](https://img.shields.io/badge/win%20%7C%20mac%20%7C%20linux-18181b?style=for-the-badge)](README.ru.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-18181b?style=for-the-badge)](LICENSE)
 
 [English](README.md) · **Русский**
@@ -55,7 +55,15 @@
 
 ## Запуск
 
-Нужен **Node.js 18+** (Windows 10/11).
+Нужен **Node.js 18+** (Windows, macOS или Linux).
+
+Запуск одной командой без клонирования:
+
+```bash
+npx github:an1zy/agy-studio
+```
+
+Или локально:
 
 ```bash
 git clone https://github.com/an1zy/agy-studio.git
@@ -63,7 +71,7 @@ cd agy-studio
 npm start
 ```
 
-Либо просто запусти **`start.bat`** — откроется отдельным окном приложения без лишней консоли.
+На Windows также можно просто запустить **`start.bat`** — откроется отдельным окном приложения без лишней консоли.
 
 1. Выбери тему или настрой цвета, стекло, обои и шрифты в предпросмотре.
 2. Нажми **Применить патч** вверху. Если Antigravity открыт, он сам аккуратно перезапустится один раз.

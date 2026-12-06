@@ -6,7 +6,7 @@ Theme editor, glassmorphism controls, custom wallpapers, and fonts for **Antigra
 
 [![Node.js](https://img.shields.io/badge/node-18%2B-18181b?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org/)
 [![Dependencies](https://img.shields.io/badge/deps-0-18181b?style=for-the-badge)](package.json)
-[![Windows](https://img.shields.io/badge/windows-10%20%2F%2011-18181b?style=for-the-badge)](README.md)
+[![Platforms](https://img.shields.io/badge/win%20%7C%20mac%20%7C%20linux-18181b?style=for-the-badge)](README.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-18181b?style=for-the-badge)](LICENSE)
 
 **English** · [Русский](README.ru.md)
@@ -55,7 +55,15 @@ Zero npm dependencies. Runs on standard Node.js 18+.
 
 ## Usage
 
-Requires **Node.js 18+** on Windows 10/11.
+Requires **Node.js 18+** (Windows, macOS, or Linux).
+
+Run directly without cloning:
+
+```bash
+npx github:an1zy/agy-studio
+```
+
+Or clone locally:
 
 ```bash
 git clone https://github.com/an1zy/agy-studio.git
@@ -63,7 +71,7 @@ cd agy-studio
 npm start
 ```
 
-Or double-click **`start.bat`** to open it in a standalone app window.
+On Windows you can also double-click **`start.bat`** to open it in a standalone app window.
 
 1. Pick a preset or tune colors, glass, wallpaper, and fonts in the live preview.
 2. Click **Apply patch** in the top bar. If Antigravity is running, it stages the patch and restarts Antigravity once.

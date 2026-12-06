@@ -445,20 +445,25 @@ function createServer() {
 }
 
 function openAppWindow(url) {
-  if (process.platform !== 'win32') return;
-  const edgePaths = [
-    path.join(process.env['ProgramFiles(x86)'] || 'C:\\Program Files (x86)', 'Microsoft', 'Edge', 'Application', 'msedge.exe'),
-    path.join(process.env.ProgramFiles || 'C:\\Program Files', 'Microsoft', 'Edge', 'Application', 'msedge.exe'),
-    path.join(process.env.ProgramFiles || 'C:\\Program Files', 'Google', 'Chrome', 'Application', 'chrome.exe'),
-  ];
-  const browser = edgePaths.find((p) => fs.existsSync(p));
-  if (browser) {
-    spawn(browser, [`--app=${url}`, '--window-size=1360,860'], {
-      detached: true,
-      stdio: 'ignore',
-    }).unref();
+  if (process.platform === 'win32') {
+    const edgePaths = [
+      path.join(process.env['ProgramFiles(x86)'] || 'C:\\Program Files (x86)', 'Microsoft', 'Edge', 'Application', 'msedge.exe'),
+      path.join(process.env.ProgramFiles || 'C:\\Program Files', 'Microsoft', 'Edge', 'Application', 'msedge.exe'),
+      path.join(process.env.ProgramFiles || 'C:\\Program Files', 'Google', 'Chrome', 'Application', 'chrome.exe'),
+    ];
+    const browser = edgePaths.find((p) => fs.existsSync(p));
+    if (browser) {
+      spawn(browser, [`--app=${url}`, '--window-size=1360,860'], {
+        detached: true,
+        stdio: 'ignore',
+      }).unref();
+    } else {
+      spawn('cmd', ['/c', 'start', '', url], { detached: true, stdio: 'ignore' }).unref();
+    }
+  } else if (process.platform === 'darwin') {
+    spawn('open', [url], { detached: true, stdio: 'ignore' }).unref();
   } else {
-    spawn('cmd', ['/c', 'start', '', url], { detached: true, stdio: 'ignore' }).unref();
+    spawn('xdg-open', [url], { detached: true, stdio: 'ignore' }).unref();
   }
 }
 
