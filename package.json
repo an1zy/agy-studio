@@ -1,6 +1,6 @@
 {
   "name": "agy-studio",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Visual theme, liquid glassmorphism, custom wallpaper & font studio for Antigravity 2.0 with live hot-reload",
   "main": "server.js",
   "bin": {
